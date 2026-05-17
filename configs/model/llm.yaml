@@ -1,0 +1,19 @@
+name: "Qwen/Qwen2.5-7B-Instruct"
+local_path: "./pretrained/Qwen2.5-7B-Instruct"
+source: "modelscope"          # hf | modelscope | auto(先hf后ms)
+torch_dtype: "bfloat16"
+gradient_checkpointing: true
+
+# Soft-token 占位符。tokenizer 把它当 special token，forward 时把它对应位置的 embedding 换成 projector 输出。
+ts_placeholder: "<TS>"
+
+prompt_template: |
+  Below are encoded tokens of a multivariate time-series window from a server machine. Reconstruct the original signal:
+  <TS>
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: "none"
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]

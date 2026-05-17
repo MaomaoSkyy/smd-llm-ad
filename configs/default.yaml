@@ -1,0 +1,16 @@
+# Top-level config. 通过 OmegaConf.merge 把子配置合进来。
+# 用法: from src.utils.config import load_config; cfg = load_config("configs/default.yaml")
+
+defaults:
+  data: data/smd.yaml
+  patch_tst: model/patch_tst.yaml
+  projector: model/projector.yaml
+  llm: model/llm.yaml
+  train: train/finetune.yaml
+
+# 全局
+seed: 42
+output_dir: "./outputs"
+log_dir: "./logs"
+ckpt_dir: "./checkpoints"
+device: "cuda"

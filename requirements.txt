@@ -1,0 +1,15 @@
+# torch 单独装，否则 pip 默认拉 cu13 与老驱动不兼容：
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# torch>=2.1
+
+transformers>=4.43
+peft>=0.11
+accelerate>=0.31
+omegaconf>=2.3
+numpy
+pandas
+scikit-learn
+tqdm
+huggingface-hub
+modelscope
+tensorboard

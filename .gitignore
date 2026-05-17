@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# data & weights & runs
+checkpoints/
+logs/
+outputs/
+pretrained/
+*.npy
+*.pt
+*.bin
+*.safetensors
+
+# env
+.env
+.venv/
+venv/
+
+# IDE / 工具
+.idea/
+.vscode/
+.claude/
+*.swp
+
+# baselines: 保留 RESULTS.md 和 configs/, 不传 ckpt 和源码快照
+baselines/*/ckpt/
+baselines/*/src_snapshot/
+baselines/*/*.log
+baselines/*/*.out
+
+# OS junk
+.DS_Store
+Thumbs.db

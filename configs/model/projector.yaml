@@ -1,0 +1,4 @@
+# PatchTST 输出 -> LLM embedding 空间
+channel_pool: "mean"     # mean | attention
+hidden_dim: 512
+llm_hidden: 3584         # Qwen2.5-7B 的 hidden_size

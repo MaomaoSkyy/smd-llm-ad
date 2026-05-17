@@ -1,0 +1,12 @@
+raw_dir: "/home/nick/projects/new/data/SMD"            # 原始 SMD .txt 文件目录（含 train/ test/ test_label/）
+processed_dir: "/home/nick/projects/new/data/SMD/processed"  # 预处理后 npy 存储目录
+
+n_features: 38
+window_size: 100
+stride_train: 1
+stride_eval: 100        # eval 时无重叠
+normalize: "zscore"     # zscore | minmax
+val_ratio: 0.1          # 从 train 划 10% 做 val
+
+machines: "all"         # "all" 或 ["machine-1-1", "machine-1-2", ...]
+num_workers: 4

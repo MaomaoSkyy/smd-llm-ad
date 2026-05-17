@@ -1,0 +1,17 @@
+batch_size: 2
+grad_accum: 8
+lr_llm: 1.0e-4              # LoRA 学习率
+lr_extractor: 5.0e-4        # PatchTST + Projector + Head 学习率
+weight_decay: 0.01
+epochs: 10
+warmup_ratio: 0.03
+precision: "bf16"           # bf16 | fp16 | fp32
+
+log_every: 50
+eval_every_epoch: 1
+save_every_epoch: 1
+save_dir: "./checkpoints"   # 训练 ckpt 落盘根目录
+
+# 损失（半监督重构）
+loss: "mse"                 # mse | l1 | smoothl1（旧的 ce|focal 仍然支持，但当前 head 是 ReconstructionHead）
+recon_reduction: "mean"     # mean | sum
